@@ -70,7 +70,7 @@
     "rules:test": "npx --yes firebase-tools@15 emulators:exec --only firestore --project demo-sprechfunk \"vitest run tests/rules\""
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@firebase/rules-unit-testing": "^6.0.0",
     "@playwright/test": "^1.65.1",
