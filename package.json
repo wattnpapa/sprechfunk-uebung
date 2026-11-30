@@ -114,7 +114,7 @@
     "@types/marked": "^6.0.0",
     "bootstrap": "^5.3.9",
     "bos-nachrichtenvordruck": "github:wattnpapa/bos-nachrichtenvordruck#v1.0.0",
-    "chart.js": "^4.6.1",
+    "chart.js": "^4.6.2",
     "firebase": "^13.4.0",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.9",
