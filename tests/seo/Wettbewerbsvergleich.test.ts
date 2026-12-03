@@ -40,7 +40,9 @@ const ERLAUBTE_HOSTS = [
     "gc.zgo.at",
     "www.thw.de",
     // Eigenes Schwesterprojekt, kein fremder Anbieter.
-    "erfassungsbogen.app"
+    "erfassungsbogen.app",
+    // Eigene Spendenseite des Autors (Badge im Footer), kein Anbieter von Übungen.
+    "buymeacoffee.com"
 ];
 
 const host = (url: string): string => {

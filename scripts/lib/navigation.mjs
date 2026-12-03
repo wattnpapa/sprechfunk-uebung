@@ -314,6 +314,18 @@ export function renderFooterStand() {
 }
 
 /**
+ * Spendenhinweis als Badge. Bewusst ohne externes Bild (kein Abruf bei
+ * buymeacoffee.com oder shields.io beim Seitenaufruf), nur HTML und CSS.
+ */
+export const BUY_ME_A_COFFEE = "https://buymeacoffee.com/wattnpapa";
+
+export function renderKaffeeBadge() {
+    return `      <p class="footer-kaffee mb-0">
+        <a class="kaffee-badge" href="${BUY_ME_A_COFFEE}" target="_blank" rel="noopener noreferrer" data-testid="footer-kaffee"><span aria-hidden="true">☕</span> Buy me a coffee</a>
+      </p>`;
+}
+
+/**
  * Footer in Spalten (AP-04). Die meistgefragten Inhaltsseiten stehen in der
  * Wissen-Spalte, damit sie sitewide verlinkt sind. Darunter, als letztes
  * Element, die Werkzeugleiste.
@@ -377,6 +389,7 @@ ${spalte.eintraege.join("\n")}
       <div class="row g-4">
 ${markup}
       </div>
+${renderKaffeeBadge()}
 ${stand}${renderWerkzeugleiste()}
     </div>
 </footer>

@@ -27,6 +27,8 @@ export interface Aenderung {
  * (tests/core/Aenderungen.test.ts).
  */
 export const MONATE: Readonly<Record<string, string>> = {
+    "2026-12":
+        "In der Fußzeile gibt es jetzt einen Link, über den du das Projekt mit einem Kaffee unterstützen kannst.",
     "2026-11":
         "Nachrichten heißen jetzt fachlich richtig Durchsage oder Gespräch statt Spruch oder Durchsage. Die Versionsnummer steht wieder in der Fußzeile, und dieser Änderungsverlauf ist neu.",
     "2026-10":
@@ -56,6 +58,12 @@ export const MONATE: Readonly<Record<string, string>> = {
 };
 
 export const AENDERUNGEN: readonly Aenderung[] = [
+    {
+        datum: "2026-12-03",
+        punkte: [
+            "Fußzeile: Wer das Projekt unterstützen möchte, findet dort jetzt einen Link „Buy me a coffee“."
+        ]
+    },
     {
         datum: "2026-11-25",
         punkte: [

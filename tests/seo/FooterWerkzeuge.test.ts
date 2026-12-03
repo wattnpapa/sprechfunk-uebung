@@ -81,3 +81,15 @@ describe("Werkzeugleiste im Footer", () => {
         expect(postbuild).toContain("renderWerkzeugleiste()");
     });
 });
+
+describe("Buy-me-a-coffee-Badge im Footer", () => {
+    const footer: string = renderFooter("faq");
+
+    it("verlinkt auf buymeacoffee.com im neuen Tab, ohne externes Bild", () => {
+        const anker = /<a [^>]*data-testid="footer-kaffee"[^>]*>[\s\S]*?<\/a>/.exec(footer)?.[0] ?? "";
+        expect(anker).toContain('href="https://buymeacoffee.com/wattnpapa"');
+        expect(anker).toContain('target="_blank"');
+        expect(anker).toContain('rel="noopener noreferrer"');
+        expect(anker).not.toContain("<img");
+    });
+});

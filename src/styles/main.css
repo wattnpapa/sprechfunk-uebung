@@ -3508,6 +3508,33 @@ select option {
     overflow-wrap: anywhere;
 }
 
+/* Spendenhinweis: Badge in den Farben von Buy Me a Coffee, ohne externes Bild. */
+.main-footer .footer-kaffee {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.25rem;
+}
+
+.main-footer .kaffee-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    min-height: calc(2.25rem + var(--ziel));
+    padding: 0.25rem 0.9rem;
+    border-radius: 999px;
+    background: #ffdd00;
+    color: #000;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.main-footer .kaffee-badge:hover,
+.main-footer .kaffee-badge:focus-visible {
+    background: #ffe94d;
+    color: #000;
+    text-decoration: none;
+}
+
 /* Dialog „Was ist neu“ */
 .aenderungen-blaettern {
     display: flex;
