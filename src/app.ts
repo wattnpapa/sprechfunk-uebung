@@ -30,6 +30,7 @@ import { vorladenPdfGenerator } from "./services/pdfGeneratorLazy";
 import { registriereServiceWorker } from "./core/serviceWorker";
 import { abonniereRoutenwechsel, brauchtDruckteil } from "./core/routenStart";
 import { initOfflineStandHinweis } from "./core/OfflineStandHinweis";
+import { uiFeedback } from "./core/UiFeedback";
 
 // Registriert die genutzten Chart.js-Bausteine (Bar + Scatter) einmalig.
 import { initChartTheme } from "./core/chart";
@@ -65,6 +66,8 @@ function getPageTitle(mode: string): string {
             return "Sprechfunkuebung - Uebungsleitung";
         case "teilnehmer":
             return "Sprechfunkuebung - Teilnehmer";
+        case "grossuebung":
+            return "Sprechfunkuebung - Großübung planen";
         case "generator":
         default:
             return startseitenTitel || "Sprechfunkuebung - Generator";
@@ -160,6 +163,18 @@ function handleRoute(): void {
         admin.setDb(db);
         admin.ladeAlleUebungen();
         admin.renderUebungsStatistik();
+        return;
+    }
+
+    if (mode === "grossuebung") {
+        footerView.setUebungId("-");
+        // Die Maske braucht nur, wer eine Großübung plant: eigener Chunk.
+        import("./grossuebung")
+            .then(modul => modul.initGrossuebung(db))
+            .catch((error: unknown) => {
+                console.error("Großübung konnte nicht geladen werden:", error);
+                uiFeedback.error("Die Großübungs-Planung konnte nicht geladen werden. Prüfe die Internetverbindung und lade die Seite neu.");
+            });
         return;
     }
 

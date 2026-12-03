@@ -108,7 +108,7 @@
      langsamem Netz sonst sekundenlang zum Ausfüllen einlädt (THW-Review
      2026-10-04, offline P2-2). AppView.applyAppMode() nimmt die Klasse ab. -->
 <p id="appLadehinweis" class="app-ladehinweis container my-4" role="status">Übung wird geladen …</p>
-<script>if(/^#\/(teilnehmer|uebungsleitung|admin)([/?]|$)|^#(teilnehmer|uebungsleitung|admin)\//.test(location.hash))document.documentElement.classList.add("app-route-laedt");</script>
+<script>if(/^#\/(teilnehmer|uebungsleitung|admin|grossuebung)([/?]|$)|^#(teilnehmer|uebungsleitung|admin)\//.test(location.hash))document.documentElement.classList.add("app-route-laedt");</script>
 <div id="uebungsleitungArea" data-testid="route-uebungsleitung" style="display:none;">
     <div class="container my-4 app-view-shell">
         <div class="alert alert-success d-none" id="uebungsleitungResetErfolg" role="status"></div>
@@ -204,6 +204,12 @@
 <div id="teilnehmerArea" data-testid="route-teilnehmer" style="display:none;">
     <div class="container my-4 app-view-shell">
         <div id="teilnehmerContent"></div>
+    </div>
+</div>
+
+<div id="grossuebungArea" data-testid="route-grossuebung" style="display:none;">
+    <div class="container my-4 app-view-shell">
+        <div id="grossuebungContent"></div>
     </div>
 </div>
 

@@ -5065,3 +5065,60 @@ a {
     flex-wrap: wrap;
     gap: var(--r-2);
 }
+
+/* Großübung (#/grossuebung): Planung mehrerer Sprechfunkverkehrskreise. */
+.gu-vorlagen {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    gap: 0.15rem 1rem;
+}
+
+/* Der Aushang ist nur für den Druck da; am Bildschirm zeigt die Einteilung dasselbe. */
+.gu-aushang {
+    display: none;
+}
+
+@media print {
+    body.gu-druck > *:not(main),
+    body.gu-druck main > *:not(#grossuebungArea),
+    body.gu-druck #grossuebungContent > *:not(#grossuebungAushang) {
+        display: none !important;
+    }
+
+    body.gu-druck,
+    body.gu-druck main,
+    body.gu-druck .gu-aushang {
+        display: block;
+        background: #fff;
+        color: #000;
+    }
+
+    body.gu-druck .gu-aushang h1 {
+        font-size: 20pt;
+        margin: 0 0 4pt;
+    }
+
+    body.gu-druck .gu-aushang-raster {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10pt 18pt;
+        margin-top: 12pt;
+    }
+
+    body.gu-druck .gu-aushang-kreis {
+        break-inside: avoid;
+        border: 1pt solid #000;
+        padding: 6pt 8pt;
+    }
+
+    body.gu-druck .gu-aushang-kreis h2 {
+        font-size: 14pt;
+        margin: 0 0 2pt;
+    }
+
+    body.gu-druck .gu-aushang-kreis p,
+    body.gu-druck .gu-aushang-kreis ol {
+        margin: 0 0 2pt;
+        font-size: 11pt;
+    }
+}

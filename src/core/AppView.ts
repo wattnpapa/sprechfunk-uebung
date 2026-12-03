@@ -35,7 +35,8 @@ export class AppView {
             generator: document.getElementById("mainAppArea"),
             admin: document.getElementById("adminArea"),
             uebungsleitung: document.getElementById("uebungsleitungArea"),
-            teilnehmer: document.getElementById("teilnehmerArea")
+            teilnehmer: document.getElementById("teilnehmerArea"),
+            grossuebung: document.getElementById("grossuebungArea")
         };
 
         // Style-Writes nur bei tatsaechlicher Aenderung: Beim ersten Aufruf nach

@@ -48,7 +48,7 @@ npm run test:e2e:admin
 ## Architecture
 
 ### SPA Routing
-Hash-based router (`src/core/router.ts`) dispatches to one of four `AppMode` values: `generator`, `teilnehmer`, `uebungsleitung`, `admin`. The `App` class (`src/core/App.ts`) wires Firebase init → router → mode controllers on startup.
+Hash-based router (`src/core/router.ts`) dispatches to one of five `AppMode` values: `generator`, `teilnehmer`, `uebungsleitung`, `admin`, `grossuebung`. The real entry point is `src/app.ts` (`handleRoute`); the `App` class (`src/core/App.ts`) mirrors it and is only used by tests — a new route has to go into both.
 
 ### State
 A minimal observable store (`src/state/store.ts`) holds `AppState`: current mode, active `Uebung`, active exercise ID, theme, and Firestore instance. Components `subscribe()` to the store rather than passing props.
@@ -62,6 +62,14 @@ Each mode is a self-contained module with an `index.ts` entry:
 - `src/teilnehmer/` — participant view with message status, modal PDF preview
 - `src/uebungsleitung/` — trainer view split into `TeilnehmerView` and `NachrichtenView`
 - `src/admin/` — exercise list, statistics, deletion
+- `src/grossuebung/` — planning mask for large exercises with several parallel
+  Sprechfunkverkehrskreise (route `#/grossuebung`, loaded as its own chunk, linked below the
+  profiles on the start page). One `GrossuebungPlan` (localStorage `grossuebungPlan:v1`) holds
+  all participants, the Rufgruppen, the numbered Übungsleitung and one set of settings;
+  `verteilung.ts` shuffles the participants onto as few Rufgruppen as the maximum group size
+  needs (same Herkunft apart, fixed participants stay), `erzeugung.ts` creates one ordinary
+  `Uebung` per occupied Kreis with the normal `GenerationService`. Nothing new is persisted in
+  Firestore. Markup is built as strings in `GrossuebungView.ts` so it stays testable without DOM.
 
 ### Core Domain Types
 - `Uebung` (`src/types/Uebung.ts`) — the persisted exercise document in Firestore

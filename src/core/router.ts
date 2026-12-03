@@ -7,7 +7,7 @@ export interface Route {
 
 type RouteListener = (route: Route) => void;
 
-const MODI: readonly AppMode[] = ["generator", "admin", "uebungsleitung", "teilnehmer"];
+const MODI: readonly AppMode[] = ["generator", "admin", "uebungsleitung", "teilnehmer", "grossuebung"];
 
 const istModus = (wert: string | undefined): wert is AppMode =>
     wert !== undefined && (MODI as readonly string[]).includes(wert);

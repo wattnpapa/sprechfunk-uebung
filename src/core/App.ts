@@ -11,6 +11,7 @@ import { ThemeManager } from "./ThemeManager";
 import { AppView } from "./AppView";
 import { AppMode } from "./appModes";
 import { initFirebaseClient } from "../services/firebaseClient";
+import { uiFeedback } from "./UiFeedback";
 
 export class App {
     private appView: AppView;
@@ -86,6 +87,18 @@ export class App {
                 break;
             }
 
+            case "grossuebung": {
+                // Die Maske braucht nur, wer eine Großübung plant: eigener Chunk.
+                const db = this.db;
+                import("../grossuebung")
+                    .then(modul => modul.initGrossuebung(db))
+                    .catch((error: unknown) => {
+                        console.error("Großübung konnte nicht geladen werden:", error);
+                        uiFeedback.error("Die Großübungs-Planung konnte nicht geladen werden. Prüfe die Internetverbindung und lade die Seite neu.");
+                    });
+                break;
+            }
+
             case "generator":
             default: {
                 const generator = GeneratorController.getInstance();
@@ -108,6 +121,8 @@ export class App {
                 return "Sprechfunkuebung - Uebungsleitung";
             case "teilnehmer":
                 return "Sprechfunkuebung - Teilnehmer";
+            case "grossuebung":
+                return "Sprechfunkuebung - Großübung planen";
             case "generator":
             default:
                 // Die Generator-Ansicht ist die indexierbare Startseite: Ihr

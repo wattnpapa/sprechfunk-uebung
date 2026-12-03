@@ -28,7 +28,7 @@ export interface Aenderung {
  */
 export const MONATE: Readonly<Record<string, string>> = {
     "2026-12":
-        "In der Fußzeile gibt es jetzt einen Link, über den du das Projekt mit einem Kaffee unterstützen kannst.",
+        "Große Übungen mit mehreren Sprechfunkverkehrskreisen lassen sich in einer eigenen Maske planen und auf einen Knopfdruck erzeugen. In der Fußzeile gibt es jetzt einen Link, über den du das Projekt mit einem Kaffee unterstützen kannst.",
     "2026-11":
         "Nachrichten heißen jetzt fachlich richtig Durchsage oder Gespräch statt Spruch oder Durchsage. Die Versionsnummer steht wieder in der Fußzeile, und dieser Änderungsverlauf ist neu.",
     "2026-10":
@@ -61,7 +61,9 @@ export const AENDERUNGEN: readonly Aenderung[] = [
     {
         datum: "2026-12-03",
         punkte: [
-            "Fußzeile: Wer das Projekt unterstützen möchte, findet dort jetzt einen Link „Buy me a coffee“."
+            "Fußzeile: Wer das Projekt unterstützen möchte, findet dort jetzt einen Link „Buy me a coffee“.",
+            "Neu ist eine Maske für große Übungen mit mehreren Sprechfunkverkehrskreisen: Du trägst alle Teilnehmer und Rufgruppen ein, lässt mischen und erzeugst für jeden Kreis eine eigene Übung auf einen Knopfdruck. Du findest sie über den Link „Großübung mit mehreren Sprechfunkverkehrskreisen planen“ unter den Profilen.",
+            "Großübung: Die Planung bleibt in deinem Browser gespeichert, du kannst sie über mehrere Tage weiterführen. Einzelne Teilnehmer lassen sich von Hand umsetzen oder fest einem Kreis zuordnen, und die Einteilung lässt sich als Aushang drucken."
         ]
     },
     {
