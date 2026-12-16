@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { Teilnehmer, UEBERSICHT_ZEITEN_HINWEIS } from "../../src/pdf/Teilnehmer";
+import { SOLL_SPALTE_KOPF, Teilnehmer, UEBERSICHT_ZEITEN_HINWEIS, UEBUNGSBEGINN_X_ZEILE } from "../../src/pdf/Teilnehmer";
 import { FunkUebung } from "../../src/models/FunkUebung";
 
 describe("pdf/Teilnehmer", () => {
@@ -144,6 +144,53 @@ describe("pdf/Teilnehmer", () => {
         const calls = (pdf.autoTable as ReturnType<typeof vi.fn>).mock.calls;
         const nachrichtenTableCall = calls[2]?.[0] as { body: Array<[number, string, string]> };
         expect(nachrichtenTableCall.body[0]?.[2]).toBe("Erste Zeile\nZweite Zeile");
+    });
+
+    it("zeigt im X-Zeit-Modus die Soll-Zeit je Nachricht und ein Feld für den Übungsbeginn", () => {
+        const zeichne = (mitSlots: boolean) => {
+            const calls: { head: string[][]; body: (string | number)[][] }[] = [];
+            const pdf = {
+                internal: { pageSize: { getWidth: () => 297, getHeight: () => 210 } },
+                setFont: vi.fn(() => pdf),
+                setFontSize: vi.fn(() => pdf),
+                text: vi.fn(() => pdf),
+                line: vi.fn(() => pdf),
+                setDrawColor: vi.fn(() => pdf),
+                getTextWidth: vi.fn(() => 20),
+                textWithLink: vi.fn(() => pdf),
+                setPage: vi.fn(),
+                addPage: vi.fn(),
+                autoTable: vi.fn((optionen: { head: string[][]; body: (string | number)[][] }) => {
+                    calls.push(optionen);
+                    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                    (pdf as any).lastAutoTable = { finalY: 60 };
+                }),
+                lastAutoTable: { finalY: 60 },
+                getNumberOfPages: vi.fn(() => 1)
+            };
+            const u = new FunkUebung("dev");
+            u.teilnehmerListe = ["A", "B"];
+            u.spielModus = mitSlots ? "xZeit" : "klassisch";
+            u.nachrichten = {
+                A: [
+                    { id: 1, empfaenger: ["B"], nachricht: "Anmeldung", ...(mitSlots ? { xZeitSlot: 0 } : {}) },
+                    { id: 2, empfaenger: ["B"], nachricht: "Lage", ...(mitSlots ? { xZeitSlot: 12 } : {}) }
+                ],
+                B: []
+            };
+            new Teilnehmer("A", u, pdf as never).draw();
+            return { kopfdaten: calls[0]!, nachrichten: calls[2]! };
+        };
+
+        const xZeit = zeichne(true);
+        expect(xZeit.kopfdaten.body).toContainEqual(UEBUNGSBEGINN_X_ZEILE);
+        expect(xZeit.nachrichten.head[0]).toEqual(["Nr.", SOLL_SPALTE_KOPF, "Empfänger", "Nachrichtentext", "Abgesetzt (Uhrzeit)"]);
+        expect(xZeit.nachrichten.body.map(z => z[1])).toEqual(["X+0", "X+12"]);
+
+        // Ohne X-Zeit bleibt das Blatt wie bisher.
+        const klassisch = zeichne(false);
+        expect(klassisch.kopfdaten.body).not.toContainEqual(UEBUNGSBEGINN_X_ZEILE);
+        expect(klassisch.nachrichten.head[0]).toEqual(["Nr.", "Empfänger", "Nachrichtentext", "Abgesetzt (Uhrzeit)"]);
     });
 
     it("zeigt im Rollenblatt einer Führungsstellen-Übung Zeit, Weg und erwartete Reaktion", () => {

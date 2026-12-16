@@ -1,6 +1,7 @@
 import type { FunkUebung } from "../models/FunkUebung";
 import type { Nachricht } from "../types/Nachricht";
 import { formatNatoDate } from "../utils/date";
+import { formatSollZeit } from "../utils/xzeit";
 import { VordruckDaten, type Uebermittlungsweg } from "bos-nachrichtenvordruck";
 import type { UebermittlungsWeg as FuehrungsstellenWeg } from "../types/FuehrungsstellenUebung";
 
@@ -26,7 +27,7 @@ export function vordruckDatenAusUebung(
     const daten = new VordruckDaten();
 
     daten.nummer = nachricht.xZeitSlot !== undefined
-        ? `X+${nachricht.xZeitSlot}`
+        ? formatSollZeit(nachricht.xZeitSlot)
         : `${nachricht.id}`;
 
     // Legacy-Übungen speichern „Alle" statt der aufgelösten Empfängerliste.

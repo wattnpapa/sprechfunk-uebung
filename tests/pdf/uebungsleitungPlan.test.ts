@@ -59,6 +59,19 @@ describe("Übungsleitungs-PDF: Plan wie am Bildschirm", () => {
         expect(a1[4]).not.toBe("");
     });
 
+    it("im X-Zeit-Modus steht die Soll-Zeit unter der Nummer", () => {
+        const u = klassisch();
+        u.nachrichten.B![0]!.xZeitSlot = 6;
+        u.nachrichten.B![1]!.xZeitSlot = 9;
+        u.nachrichten.A![0]!.xZeitSlot = 3;
+        const { zeilen } = klassischePlanZeilen(u, null);
+        expect(zeilen.map(z => z[0])).toEqual([
+            "1\nAbs.-Nr. 1\nSoll X+3",
+            "2\nAbs.-Nr. 1\nSoll X+6",
+            "3\nAbs.-Nr. 2\nSoll X+9"
+        ]);
+    });
+
     it("übersteht fehlende Listen", () => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         expect(pdfPlan({ nachrichten: { A: null } as any })).toEqual([]);

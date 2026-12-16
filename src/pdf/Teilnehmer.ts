@@ -4,6 +4,7 @@ import { formatNatoDate } from "../utils/date";
 import { Nachricht } from "../types/Nachricht";
 import { nachrichtenArtLabel } from "../utils/nachrichtenArt";
 import { formatFuehrungsstellenZeit, uebermittlungsWegLabel } from "../utils/fuehrungsstelle";
+import { formatSollZeit } from "../utils/xzeit";
 import { appBasisUrl, teilnehmerCodeVon, teilnehmerZugangsUrl, uebungCodeVon, zeichneQrCode } from "./zugang";
 
 /** Kantenlänge des Zugangs-QR-Codes oben rechts (mm). */
@@ -12,6 +13,13 @@ const QR_KANTE = 24;
 export const UEBERSICHT_ZEITEN_HINWEIS =
     "Notierte Uhrzeiten gibst du nach der Übung der Übungsleitung; sie trägt sie in der App nach.";
 
+/** Kopfzeile, in die der Teilnehmer den angesagten Übungsbeginn einträgt (X-Zeit-Modus). */
+export const UEBUNGSBEGINN_X_ZEILE = ["Übungsbeginn X", "____ : ____ Uhr"];
+/** Spaltenkopf der Soll-Zeit im X-Zeit-Modus. */
+export const SOLL_SPALTE_KOPF = "Soll (Min. nach X)";
+
+/** Breite der Soll-Zeit-Spalte (mm). */
+const SOLL_BREITE = 20;
 /** Breite der leeren Spalte zum Abhaken mit Uhrzeit (mm). */
 const ABHAK_BREITE = 24;
 
@@ -52,6 +60,12 @@ export class Teilnehmer extends BasePDFTeilnehmer {
             ["Rufgruppe", this.funkUebung.rufgruppe],
             ["Betriebsleitung", this.funkUebung.leitung]
         ];
+        // X-Zeit-Modus: Die Soll-Zeiten in der Tabelle zählen ab dem Beginn,
+        // den die Übungsleitung ansagt; hier wird er eingetragen.
+        if (this.zeigeSollZeit(nachrichten)) {
+            kopfdaten.push([...UEBUNGSBEGINN_X_ZEILE]);
+        }
+        const ersteCodeZeile = kopfdaten.length;
         if (zugang) {
             // Groß und abschreibbar: mit diesen Codes kommt man ohne Link in die
             // eigene Teilnehmeransicht (App → „Teilnehmer“).
@@ -67,7 +81,7 @@ export class Teilnehmer extends BasePDFTeilnehmer {
             styles: { fontSize: 10, cellPadding: 3, lineWidth: 0.1, lineColor: [0, 0, 0] },
             headStyles: { fillColor: [200, 200, 200] },
             didParseCell: (data: any) => {
-                if (data.section === "body" && data.row.index >= 3 && data.column.index === 1) {
+                if (data.section === "body" && data.row.index >= ersteCodeZeile && data.column.index === 1) {
                     data.cell.styles.fontStyle = "bold";
                     data.cell.styles.fontSize = 12;
                 }
@@ -149,35 +163,35 @@ export class Teilnehmer extends BasePDFTeilnehmer {
         // Die Spalte entfällt bei Übungen ohne gekennzeichnete Übermittlungsart,
         // damit dort die volle Breite für den Nachrichtentext bleibt.
         const zeigeArt = nachrichten.some((n: Nachricht) => !!n.art);
+        // Im X-Zeit-Modus hat jede Nachricht eine Minute nach Übungsbeginn. Ohne
+        // sie zeigt das Blatt nur die eigene Reihenfolge, nicht die Verzahnung
+        // mit den anderen Teilnehmern.
+        const zeigeSoll = this.zeigeSollZeit(nachrichten);
         const artWidth = zeigeArt ? 22 : 0;
+        const sollWidth = zeigeSoll ? SOLL_BREITE : 0;
         const empfaengerWidth = this.contentWidth * 0.20;
         const lfdnrWidth = 12;
-        const columnWidths = [
-            lfdnrWidth,
-            empfaengerWidth,
-            this.contentWidth - lfdnrWidth - artWidth - empfaengerWidth - ABHAK_BREITE,
-            artWidth
+        const textWidth = this.contentWidth - lfdnrWidth - sollWidth - artWidth - empfaengerWidth - ABHAK_BREITE;
+        const spalten: { kopf: string; breite: number; wert: (n: Nachricht) => string | number }[] = [
+            { kopf: "Nr.", breite: lfdnrWidth, wert: n => n.id },
+            ...(zeigeSoll
+                ? [{
+                    kopf: SOLL_SPALTE_KOPF,
+                    breite: sollWidth,
+                    wert: (n: Nachricht) => (n.xZeitSlot !== undefined ? formatSollZeit(n.xZeitSlot) : "")
+                }]
+                : []),
+            { kopf: "Empfänger", breite: empfaengerWidth, wert: n => n.empfaenger.join("\n") },
+            { kopf: "Nachrichtentext", breite: textWidth, wert: n => String(n.nachricht ?? "").replace(/\\n/g, "\n") },
+            ...(zeigeArt ? [{ kopf: "Art", breite: artWidth, wert: (n: Nachricht) => nachrichtenArtLabel(n.art) }] : []),
+            // Leere letzte Spalte: auf Papier abhaken und Uhrzeit notieren, so lässt
+            // sich der Stand später 1:1 in die App übernehmen (analog-first P2-3).
+            { kopf: "Abgesetzt (Uhrzeit)", breite: ABHAK_BREITE, wert: () => "" }
         ];
-        const abhakSpalte = zeigeArt ? 4 : 3;
 
-        // Leere letzte Spalte: auf Papier abhaken und Uhrzeit notieren, so lässt
-        // sich der Stand später 1:1 in die App übernehmen (analog-first P2-3).
         (this.pdf as any).autoTable({
-            head: [zeigeArt
-                ? ["Nr.", "Empfänger", "Nachrichtentext", "Art", "Abgesetzt (Uhrzeit)"]
-                : ["Nr.", "Empfänger", "Nachrichtentext", "Abgesetzt (Uhrzeit)"]],
-            body: nachrichten.map((n: Nachricht) => {
-                const zeile: (string | number)[] = [
-                    n.id,
-                    n.empfaenger.join("\n"),
-                    String(n.nachricht ?? "").replace(/\\n/g, "\n")
-                ];
-                if (zeigeArt) {
-                    zeile.push(nachrichtenArtLabel(n.art));
-                }
-                zeile.push("");
-                return zeile;
-            }),
+            head: [spalten.map(s => s.kopf)],
+            body: nachrichten.map((n: Nachricht) => spalten.map(s => s.wert(n))),
             startY,
             theme: "grid",
             margin: {
@@ -186,16 +200,15 @@ export class Teilnehmer extends BasePDFTeilnehmer {
                 bottom: this.pageMarginBottom
             },
             tableWidth: this.contentWidth,
-            columnStyles: {
-                0: { cellWidth: columnWidths[0] },
-                1: { cellWidth: columnWidths[1] },
-                2: { cellWidth: columnWidths[2] },
-                ...(zeigeArt ? { 3: { cellWidth: columnWidths[3] } } : {}),
-                [abhakSpalte]: { cellWidth: ABHAK_BREITE }
-            },
+            columnStyles: Object.fromEntries(spalten.map((s, index) => [index, { cellWidth: s.breite }])),
             styles: { fontSize: 10, cellPadding: 1.5, lineWidth: 0.1, lineColor: [0, 0, 0], overflow: "linebreak" },
             headStyles: { fillColor: [200, 200, 200] }
         });
+    }
+
+    /** X-Zeit-Modus ohne Führungsstelle: die Nachrichten tragen eine Soll-Minute. */
+    private zeigeSollZeit(nachrichten: Nachricht[]): boolean {
+        return !this.funkUebung.fuehrungsstelle && nachrichten.some(n => n.xZeitSlot !== undefined);
     }
 
     /**

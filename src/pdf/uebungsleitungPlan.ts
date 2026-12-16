@@ -6,6 +6,7 @@ import {
     meldeartLabel,
     uebermittlungsWegLabel
 } from "../utils/fuehrungsstelle";
+import { formatSollZeit } from "../utils/xzeit";
 import { sortiereNachrichtenplan, statusKey, vergibPlanNummern } from "../uebungsleitung/lagebild";
 
 /**
@@ -57,14 +58,19 @@ function zeitUndNotiz(stand: PlanStand | null, sender: string, nr: number): { ze
     };
 }
 
-/** Klassischer Plan: Nr (fortlaufend, darunter Abs.-Nr.), Empfänger, Sender, Nachricht, Zeit. */
+/**
+ * Klassischer Plan: Nr (fortlaufend, darunter Abs.-Nr.), Empfänger, Sender,
+ * Nachricht, Zeit. Im X-Zeit-Modus steht unter der Nummer die Soll-Zeit, wie
+ * auf der Übersicht der Teilnehmer.
+ */
 export function klassischePlanZeilen(uebung: Pick<Uebung, "nachrichten">, stand: PlanStand | null): { zeilen: string[][]; absNr: number[] } {
     const plan = pdfPlan(uebung);
     return {
         zeilen: plan.map(e => {
             const { zeit, notiz } = zeitUndNotiz(stand, e.sender, e.nr);
             return [
-                `${e.planNr}\nAbs.-Nr. ${e.nr}`,
+                `${e.planNr}\nAbs.-Nr. ${e.nr}`
+                    + (e.xZeitSlot !== undefined ? `\nSoll ${formatSollZeit(e.xZeitSlot)}` : ""),
                 (e.nachricht.empfaenger ?? []).join("\n"),
                 e.sender,
                 e.nachricht.nachricht + (notiz ? `\n\nAnmerkung:\n${notiz}` : ""),

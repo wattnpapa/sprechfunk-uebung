@@ -72,6 +72,11 @@ export function formatXZeit(msSeitBasis: number): string {
     return `X + ${Math.floor(msSeitBasis / 60000)} min`;
 }
 
+/** Soll-Zeit einer Nachricht auf Ausdrucken: Minuten nach Übungsbeginn X, z. B. "X+12". */
+export function formatSollZeit(xZeitSlot: number): string {
+    return `X+${xZeitSlot}`;
+}
+
 /** Formatiert einen Countdown in "M:SS". Negative Werte werden zu "0:00". */
 export function formatCountdown(ms: number): string {
     const clamped = Math.max(0, ms);

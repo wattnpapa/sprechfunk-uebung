@@ -28,7 +28,7 @@ export interface Aenderung {
  */
 export const MONATE: Readonly<Record<string, string>> = {
     "2026-12":
-        "Große Übungen mit mehreren Sprechfunkverkehrskreisen lassen sich in einer eigenen Maske planen und auf einen Knopfdruck erzeugen. In der Fußzeile gibt es jetzt einen Link, über den du das Projekt mit einem Kaffee unterstützen kannst.",
+        "Große Übungen mit mehreren Sprechfunkverkehrskreisen lassen sich in einer eigenen Maske planen und auf einen Knopfdruck erzeugen. Im Spielmodus X-Zeit stehen die Soll-Zeiten jetzt auch auf den Ausdrucken. In der Fußzeile gibt es jetzt einen Link, über den du das Projekt mit einem Kaffee unterstützen kannst.",
     "2026-11":
         "Nachrichten heißen jetzt fachlich richtig Durchsage oder Gespräch statt Spruch oder Durchsage. Die Versionsnummer steht wieder in der Fußzeile, und dieser Änderungsverlauf ist neu.",
     "2026-10":
@@ -58,6 +58,12 @@ export const MONATE: Readonly<Record<string, string>> = {
 };
 
 export const AENDERUNGEN: readonly Aenderung[] = [
+    {
+        datum: "2026-12-16",
+        punkte: [
+            "Ausdrucke im Spielmodus X-Zeit: Die Übersicht jedes Teilnehmers zeigt jetzt zu jeder Nachricht die Soll-Zeit in Minuten nach Übungsbeginn (zum Beispiel X+12) und hat im Kopf ein Feld, in das du den angesagten Übungsbeginn einträgst. Im Plan der Übungsleitung steht die Soll-Zeit unter der Nummer."
+        ]
+    },
     {
         datum: "2026-12-03",
         punkte: [
