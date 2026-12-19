@@ -339,3 +339,27 @@ describe("Sitemap", () => {
         expect(robots).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`);
     });
 });
+
+describe("Dienstleistungen: gewerbliches Angebot, getrennt von Software und Ehrenamt", () => {
+    const html = readFileSync(path.join(process.cwd(), "src", "pages", "dienstleistungen.html"), "utf8");
+    const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+
+    it("nennt keine Preise und sagt keine Fristen oder Zertifikate zu", () => {
+        expect(text).not.toMatch(/\d+\s*(€|Euro|EUR)/);
+        expect(text).not.toMatch(/zertifiziert|garantiert|ISO\s?\d|BSI-geprüft/i);
+        expect(text).toContain("Zertifizierungen oder Prüfsiegel sind nicht Teil des Angebots");
+    });
+
+    it("trennt Lizenz und Dienstleistung und beansprucht keine Behördennähe", () => {
+        expect(text).toContain("setzt keinen voraus");
+        expect(text).toContain("EUPL-1.2");
+        expect(text).toContain("kein offizielles Angebot des Technischen Hilfswerks");
+        expect(text).toContain("getrennt von meiner ehrenamtlichen Tätigkeit");
+    });
+
+    it("fragt per E-Mail an, ohne Formular", () => {
+        expect(html).toContain('href="mailto:');
+        expect(html).toContain("Unverbindlich anfragen");
+        expect(html).not.toMatch(/<form[\s>]/);
+    });
+});

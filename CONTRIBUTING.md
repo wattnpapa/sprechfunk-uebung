@@ -1,7 +1,10 @@
 # Mitmachen
 
-Danke fürs Interesse. Das hier ist ein ehrenamtliches Projekt ohne Firma dahinter –
-jeder Beitrag hilft, und keiner wird als selbstverständlich genommen.
+Danke fürs Interesse. Das hier ist ein unabhängiges Open-Source-Projekt –
+jeder Beitrag hilft, und keiner wird als selbstverständlich genommen. Beiträge stehen
+wie der Rest des Projekts unter der EUPL-1.2. Der Entwickler bietet daneben gewerbliche
+Dienstleistungen rund um die Anwendung an (siehe README); am Weg für Beiträge und an der
+Lizenz ändert das nichts.
 
 Es gibt zwei Wege hinein, und der erste ist der wichtigere.
 

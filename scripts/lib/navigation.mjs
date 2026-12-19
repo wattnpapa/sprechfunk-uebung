@@ -368,6 +368,7 @@ export function renderFooter(aktuellerSlug) {
             titel: "Projekt",
             eintraege: [
                 link("open-source", "Kostenlos & Open Source", "footer-link-open-source"),
+                link("dienstleistungen", "Dienstleistungen", "footer-link-dienstleistungen"),
                 `                <li><a href="${GITHUB}" target="_blank" rel="noopener noreferrer">GitHub</a></li>`,
                 `                <li><a href="${GITHUB}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">EUPL-1.2-Lizenz</a></li>`
             ]

@@ -397,6 +397,15 @@ export const DIAGRAMME = {
             { titel: "Entfällt als Preis", punkte: ["kein Zugriffsschutz", "keine Rollen", "kein Anspruch auf Support"] }
         )
     },
+    "dienstleistungen": {
+        titel: "Freie Software und Dienstleistung",
+        beschreibung: "Die Lizenz gibt Rechte an der Software, Zusagen gibt erst ein gesonderter Vertrag.",
+        alt: "Zwei Spalten im Vergleich: was die freie Software unter der EUPL-1.2 ohne Vertrag erlaubt gegenüber dem, was nur ein Dienstleistungsvertrag regelt, etwa Pflege, Fristen und Anpassung",
+        bauen: () => gegenueber(
+            { titel: "Freie Software", punkte: ["kostenlos nutzbar", "Quellcode offen", "kein Vertrag nötig"] },
+            { titel: "Dienstleistung", punkte: ["einzeln vereinbart", "Pflege und Fristen", "Anpassung, Schulung"] }
+        )
+    },
     "alternative": {
         titel: "Mit Konto oder ohne",
         beschreibung: "Die Wege unterscheiden sich vor allem an der Registrierung und an den Mengengrenzen.",

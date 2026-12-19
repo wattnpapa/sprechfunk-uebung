@@ -279,8 +279,15 @@ Betreuungsdienst, Wasserrettung und Rettungsdienst sind **für den Generator ges
 der ganze Bestand stamme aus echten Übungen.
 
 Ebenso wichtig sind die eigenen Grenzen, und sie gehören sichtbar auf die Seiten: ohne
-Konto gibt es keinen Zugriffsschutz und keine Rechteverwaltung, es gibt keinen
-Vertragspartner, keine Rechnung und keinen Anspruch auf Unterstützung.
+Konto gibt es keinen Zugriffsschutz und keine Rechteverwaltung, und für die freie Nutzung
+gibt es weder Rechnung noch Vertrag noch einen Anspruch auf Unterstützung.
+
+Seit 2026-12 bietet der Entwickler gewerbliche Dienstleistungen rund um die Anwendung an
+(`/dienstleistungen/`, Prüfbericht `COMMERCIAL_REVIEW.md`). Deshalb das Projekt nicht mehr
+„privat“, „ehrenamtlich“, „ohne Firma“ oder „ohne kommerzielles Interesse“ nennen, sondern
+„unabhängiges Open-Source-Projekt von Johannes Rudolph“. Die Software bleibt frei und
+kostenlos; Dienstleistungen sind getrennt davon und von seinem Ehrenamt im THW. Auf der
+Dienstleistungsseite keine Preise, keine zugesagten Reaktionszeiten, keine Zertifikate.
 
 **Die Anzahl nicht von Hand zitieren.** Seit AP-08 kommt sie aus dem gezählten Bestand:
 `ANZAHL_GESAMT` (alle Vorlagen, also was der Generator verteilt) und `ANZAHL_ARCHIV`

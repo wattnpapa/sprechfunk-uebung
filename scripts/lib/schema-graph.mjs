@@ -52,7 +52,7 @@ export function buildOrganization() {
         "@type": "Organization",
         "@id": ORGANIZATION_ID,
         name: "Sprechfunk Übungsgenerator",
-        description: "Privates, ehrenamtliches Open-Source-Projekt für die Sprechfunkausbildung "
+        description: "Unabhängiges Open-Source-Projekt von Johannes Rudolph für die Sprechfunkausbildung "
             + "im Bevölkerungs- und Katastrophenschutz. Kein Angebot einer Behörde.",
         url: `${SITE_URL}/`,
         // Die Seite, die diese Entität beschreibt (AP-11). Bewusst als URL und

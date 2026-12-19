@@ -946,7 +946,7 @@ export const SITE_PAGES = [
     },
     {
         slug: "autor", source: "pages/autor.html", sources: ["src/pages/autor.html"],
-        kurzGesagt: "Der Übungsgenerator ist aus der eigenen Ausbildungspraxis entstanden, nicht am Reißbrett. Der Autor ist seit 2007 beim Technischen Hilfswerk aktiv, Gruppenführer der Fachgruppe Kommunikation und Bereichsausbilder für Sprechfunk. Die THW-Übungstexte stammen aus tatsächlich gefunkten Übungen mehrerer Ortsverbände, die Vorlagen für Feuerwehr, Hilfsorganisationen, Wasserrettung und Rettungsdienst wurden für den Generator geschrieben. Das Projekt ist Ehrenamt, quelloffen und ohne kommerzielles Interesse.",
+        kurzGesagt: "Der Übungsgenerator ist aus der eigenen Ausbildungspraxis entstanden, nicht am Reißbrett. Der Autor ist seit 2007 beim Technischen Hilfswerk aktiv, Gruppenführer der Fachgruppe Kommunikation und Bereichsausbilder für Sprechfunk. Die THW-Übungstexte stammen aus tatsächlich gefunkten Übungen mehrerer Ortsverbände, die Vorlagen für Feuerwehr, Hilfsorganisationen, Wasserrettung und Rettungsdienst wurden für den Generator geschrieben. Die Anwendung ist quelloffen und kostenlos; Dienstleistungen rund um sie werden gesondert vereinbart.",
         related: ["ueber-das-projekt", "open-source", "funkuebung-thw"],
         label: "Über den Autor",
         hubCategory: "anwendung",
@@ -959,7 +959,7 @@ export const SITE_PAGES = [
             },
             {
                 q: "Ist die Seite ein offizielles Angebot des THW?",
-                a: "Nein. Es ist ein privates, ehrenamtliches Projekt ohne amtlichen Charakter. Maßgeblich sind die geltenden Dienstvorschriften und die Festlegungen der eigenen Organisation."
+                a: "Nein. Es ist ein unabhängiges Projekt von Johannes Rudolph ohne amtlichen Charakter. Maßgeblich sind die geltenden Dienstvorschriften und die Festlegungen der eigenen Organisation."
             },
             {
                 q: "Woher kommen die Übungsfunksprüche?",
@@ -969,7 +969,7 @@ export const SITE_PAGES = [
     },
     {
         slug: "ueber-das-projekt", source: "pages/ueber-das-projekt.html", sources: ["src/pages/ueber-das-projekt.html"],
-        kurzGesagt: "Der Sprechfunk Übungsgenerator ist ein privates, ehrenamtliches Projekt ohne Firma, Finanzierung und Werbung. Er ist kein offizielles Angebot einer Behörde. Die fachlichen Seiten nennen ihre Quellen und sagen, wo keine geprüfte Quelle vorliegt. Fehler lassen sich über GitHub oder per E-Mail melden und werden nachvollziehbar korrigiert.",
+        kurzGesagt: "Der Sprechfunk Übungsgenerator ist ein unabhängiges Open-Source-Projekt von Johannes Rudolph, kostenlos, ohne Werbung und ohne Preisstufen; Dienstleistungen rund um die Anwendung werden gesondert vereinbart. Er ist kein offizielles Angebot einer Behörde. Die fachlichen Seiten nennen ihre Quellen und sagen, wo keine geprüfte Quelle vorliegt. Fehler lassen sich über GitHub oder per E-Mail melden und werden nachvollziehbar korrigiert.",
         related: ["autor", "open-source", "kostenlos-ohne-anmeldung"],
         label: "Über das Projekt",
         hubCategory: "anwendung",
@@ -978,7 +978,7 @@ export const SITE_PAGES = [
         faq: [
             {
                 q: "Ist das ein offizielles Angebot des THW oder einer Behörde?",
-                a: "Nein. Es ist ein privates, ehrenamtliches Projekt ohne amtlichen Charakter. Maßgeblich sind die geltenden Dienstvorschriften und die Festlegungen der eigenen Organisation."
+                a: "Nein. Es ist ein unabhängiges Projekt von Johannes Rudolph ohne amtlichen Charakter. Maßgeblich sind die geltenden Dienstvorschriften und die Festlegungen der eigenen Organisation."
             },
             {
                 q: "Wie werden die fachlichen Inhalte geprüft?",
@@ -990,7 +990,34 @@ export const SITE_PAGES = [
             },
             {
                 q: "Wie finanziert sich das Projekt?",
-                a: "Gar nicht. Es gibt keine Firma, keine Werbung, kein Sponsoring und keine Preisstufen. Die Arbeit passiert im Ehrenamt."
+                a: "Die Nutzung kostet nichts, und es gibt weder Werbung noch Preisstufen. Die laufenden Kosten trägt der Entwickler. Wer mag, unterstützt das Projekt freiwillig über „Buy me a coffee“; davon getrennt bietet der Entwickler gewerbliche Dienstleistungen rund um die Anwendung an."
+            }
+        ]
+    },
+    {
+        slug: "dienstleistungen", source: "pages/dienstleistungen.html", sources: ["src/pages/dienstleistungen.html"],
+        kurzGesagt: "Der Sprechfunk Übungsgenerator bleibt kostenlos und freie Software unter der EUPL-1.2. Behörden, Organisationen und Unternehmen können beim Entwickler Einführung, Softwarepflege, Weiterentwicklung, Schulung und Unterstützung beim Eigenbetrieb gesondert beauftragen. Jede Leistung wird einzeln vereinbart, eine Preisliste gibt es nicht. Wer den Generator nutzt, braucht dafür keinen Vertrag.",
+        related: ["ueber-das-projekt", "open-source", "kostenlos-ohne-anmeldung"],
+        label: "Dienstleistungen",
+        hubCategory: "anwendung",
+        schemaType: "WebPage", datePublished: "2026-12-19",
+        about: ["Sprechfunk Übungsgenerator", "Dienstleistungen"],
+        faq: [
+            {
+                q: "Braucht es einen Vertrag, um den Generator zu nutzen?",
+                a: "Nein. Der Generator bleibt kostenlos und ohne Anmeldung nutzbar, und die EUPL-1.2 erlaubt Nutzung, Änderung und Weitergabe ohne Rückfrage. Ein Vertrag ist nur nötig, wenn Leistungen wie Einführung, Pflege oder Anpassung beauftragt werden."
+            },
+            {
+                q: "Was kosten die Dienstleistungen?",
+                a: "Eine Preisliste gibt es nicht. Umfang, Fristen und Vergütung werden je Auftrag vereinbart und stehen im jeweiligen Angebot. Die Anfrage ist unverbindlich."
+            },
+            {
+                q: "Ändert ein Auftrag etwas an der Lizenz der Software?",
+                a: "Nein. Die Software steht weiter unter der EUPL-1.2. Ob eine beauftragte Erweiterung in die frei verfügbare Fassung einfließt, wird im Einzelfall vereinbart."
+            },
+            {
+                q: "Ist das ein Angebot des THW oder einer Behörde?",
+                a: "Nein. Die Anwendung ist ein unabhängiges Projekt von Johannes Rudolph, und die Dienstleistungen bietet er gewerblich an, getrennt von seinem Ehrenamt im Technischen Hilfswerk."
             }
         ]
     },

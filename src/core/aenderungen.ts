@@ -59,6 +59,13 @@ export const MONATE: Readonly<Record<string, string>> = {
 
 export const AENDERUNGEN: readonly Aenderung[] = [
     {
+        datum: "2026-12-19",
+        punkte: [
+            "Neu ist die Seite „Dienstleistungen“, verlinkt im Seitenfuß unter „Projekt“: Behörden, Organisationen und Unternehmen können Einführung, Pflege, Anpassung und Schulung gesondert beauftragen. Der Generator selbst bleibt kostenlos und freie Software; wer ihn nutzt, braucht dafür keinen Vertrag.",
+            "Impressum, Datenschutzerklärung und die Seiten über Projekt und Autor nennen das Angebot nicht mehr „privat“ und sagen, was mit einer E-Mail an den Entwickler geschieht."
+        ]
+    },
+    {
         datum: "2026-12-16",
         punkte: [
             "Ausdrucke im Spielmodus X-Zeit: Die Übersicht jedes Teilnehmers zeigt jetzt zu jeder Nachricht die Soll-Zeit in Minuten nach Übungsbeginn (zum Beispiel X+12) und hat im Kopf ein Feld, in das du den angesagten Übungsbeginn einträgst. Im Plan der Übungsleitung steht die Soll-Zeit unter der Nummer."

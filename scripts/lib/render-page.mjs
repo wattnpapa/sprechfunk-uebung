@@ -706,7 +706,11 @@ export function setzeSichtbaresDatum(html, dateModified, page = {}) {
         const name = page.slug === "autor"
             ? "Johannes Rudolph"
             : `<a href="${relativerPfad(page.slug ?? "", "autor")}">Johannes Rudolph</a>`;
-        teile.push(`von ${name}, Bereichsausbilder Sprechfunk (THW)`);
+        // Die Dienstleistungen sind ein gewerbliches Angebot und vom Ehrenamt
+        // getrennt: dort steht der Name ohne die Funktion im THW.
+        teile.push(page.slug === "dienstleistungen"
+            ? `von ${name}`
+            : `von ${name}, Bereichsausbilder Sprechfunk (THW)`);
     }
 
     if (teile.length === 0) return html;
