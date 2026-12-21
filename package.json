@@ -107,19 +107,19 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@fontsource-variable/antonio": "^5.3.0",
-    "@fontsource-variable/archivo": "^5.3.0",
+    "@fontsource-variable/antonio": "^5.3.1",
+    "@fontsource-variable/archivo": "^5.3.1",
     "@fortawesome/fontawesome-free": "^7.3.1",
     "@popperjs/core": "^2.11.8",
     "@types/marked": "^6.0.0",
     "bootstrap": "^5.3.9",
     "bos-nachrichtenvordruck": "github:wattnpapa/bos-nachrichtenvordruck#v1.0.0",
-    "chart.js": "^4.6.1",
-    "firebase": "^13.4.0",
+    "chart.js": "^4.6.3",
+    "firebase": "^13.5.1",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.9",
     "jszip": "^3.10.2",
-    "marked": "^18.3.0",
+    "marked": "^18.4.2",
     "pdfjs-dist": "^6.5.438"
   },
   "overrides": {
