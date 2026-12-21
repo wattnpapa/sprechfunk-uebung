@@ -23,7 +23,14 @@ test.describe("@seo Einheitliches Seitenformat", () => {
 
             const meta = await page.getByTestId("aktualisiert-am").innerText();
             expect(meta).toMatch(/Lesezeit ca\. \d+ Minuten/);
-            expect(meta).toContain("Bereichsausbilder Sprechfunk");
+            // Die Dienstleistungsseite nennt nur den Namen: das gewerbliche
+            // Angebot steht getrennt von der Funktion im THW.
+            if (seite.slug === "dienstleistungen") {
+                expect(meta).toContain("Johannes Rudolph");
+                expect(meta).not.toContain("THW");
+            } else {
+                expect(meta).toContain("Bereichsausbilder Sprechfunk");
+            }
 
             // Die FAQ steht sichtbar auf der Seite – entweder als injizierter
             // Block oder, auf /faq/, im eigenen Markup.
