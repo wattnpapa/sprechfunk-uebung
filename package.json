@@ -127,6 +127,6 @@
     "tar": "7.5.7",
     "@grpc/grpc-js": "^1.14.5",
     "compression": "^1.8.2",
-    "postcss-selector-parser": "^7.1.7"
+    "postcss-selector-parser": "^7.2.1"
   }
 }
